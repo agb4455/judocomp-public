@@ -8,6 +8,45 @@ Las versiones siguen `mayor.menor.corrección`. Mientras JudoComp está en const
 menor cierra un bloque de funcionalidad; la 1.0 será la primera con una liga completa de principio
 a fin.
 
+## [0.11.0] - 2026-12-23
+
+No hay 0.8, 0.9 ni 0.10: esta versión reúne los cuatro bloques que se hicieron desde la 0.7.0.
+
+### Novedades
+
+- **Volcar los resultados**: el paso «Volcar» trae a la liga los resultados de cada turno que hay en JudoShiai. Antes de guardar enseña un resumen: los puestos de cada categoría terminada, las que siguen sin terminar (se guardan en un volcado posterior), los pesos y las categorías que se cambiaron a mano en JudoShiai, quién se añadió y quién no se presentó. Al guardar hace antes una copia de seguridad. Se puede volver a volcar cuando haga falta: vale el último, y el resumen dice cuántos resultados cambian.
+- **Resultados de la jornada**: en «Volcar», lo que ya está guardado en la liga, por categorías: los puestos, los puntos que suma cada uno y, cuando todos los turnos tienen sus resultados, quién no participó.
+- **Cerrar la jornada**: con todos los turnos volcados, el paso «Cerrar» guarda dentro de la liga el torneo de JudoShiai con sus combates y una foto de la clasificación, y borra el archivo del torneo de la carpeta de trabajo. Antes hace una copia de seguridad y, si JudoShiai tiene ese torneo abierto, lo cierra. Si falta el resultado de alguna categoría, dice cuál es.
+- **Consultar y reabrir una jornada cerrada**: una jornada cerrada enseña sus resultados, sus combates (quién ganó, con qué y en cuánto tiempo) y su historial. «Consultar en JudoShiai» abre una copia del torneo tal como quedó. Si hay una reclamación, «Reabrir para corregir» pide un motivo, hace una copia de seguridad y devuelve la jornada a «Resultados volcados» con su torneo.
+- **Clasificación**: cómo va la liga, por categorías: la posición, el puesto y los puntos de cada jornada, el total y cuánto ha subido o bajado cada uno. Se puede filtrar por club y copiar la tabla.
+- **Fotos de clasificación**: la clasificación tal como quedó cada vez que se cerró una jornada, y qué ha cambiado desde entonces.
+- **Cabezas de serie**: si al crear la liga elegiste usar la clasificación, los mejores de cada categoría, hasta ocho, son cabezas de serie en el sorteo de la jornada siguiente. El paso «Planificar» dice quiénes.
+- **Plantilla de publicación**: en «Publicación» se carga el `.sql` que crea las tablas de la web de producción (un archivo o el texto pegado) y JudoComp propone qué dato de la liga va en cada columna. Avisa de lo que falta o no cabe y enseña cómo quedarían las filas.
+- **Publicar la jornada**: con la jornada cerrada, el paso «Publicar» enseña las filas que irán a la web de producción y cuáles son nuevas o cambian respecto a la última vez. «Publicar ahora» las lleva a la base de la web, todas o ninguna, y dice cuántas ha añadido y cuántas ha actualizado; si no puede, explica por qué. Publicar otra vez no duplica nada. «Guardar el archivo para publicar más tarde» las deja en un `.sql` en la carpeta de la liga, sin internet.
+- **Conexión a producción**: desde «Publicación», los datos para entrar en la base de la web, con un botón para probarlos que explica el problema si lo hay. Se pueden guardar en la liga, cifrados con una contraseña que no se guarda en ningún sitio, o no guardar nada y escribirlos cada vez que se publique.
+- **Resumen de la liga**: al abrir la liga se ve la próxima jornada con su siguiente paso, lo que necesita atención con un enlace para arreglarlo, todas las jornadas, los puestos y lo último que se ha hecho.
+- **Configuración de la liga**: el nombre, la temporada, las jornadas previstas, los puntos y las opciones que elegiste al crear la liga se pueden cambiar después. Si ya hay jornadas cerradas y cambias los puntos, JudoComp avisa de que cambia la clasificación y hace antes una copia de seguridad.
+- **Configuración del programa**: en el menú ⋮, el tema (claro, oscuro o el del sistema) y la letra grande, que se aplican al elegirlos. También la carpeta del registro técnico y las licencias de las bibliotecas que usa JudoComp.
+- **Entrar desde otros PCs**: en la configuración del programa se puede permitir que otros PCs de la red abran JudoComp en su navegador. JudoComp enseña la dirección que hay que escribir. También se puede cambiar el puerto si otro programa lo usa.
+- **La ventana recuerda su sitio**: JudoComp se abre con el tamaño y en el lugar en que se cerró. Si esa pantalla ya no está, se abre en la principal.
+- **Más fácil con teclado y lector de pantalla**: cada pantalla tiene su título, las casillas y los menús dicen de quién o de qué son, y los avisos pequeños se leen en voz alta.
+- **Historial**: todo lo que se ha hecho en la liga y cuándo: importaciones, resultados, cambios de última hora, cierres, reaperturas con su motivo, publicaciones y copias restauradas. Se puede filtrar, y cada entrada lleva a su jornada.
+- **Competidores que no están en la liga**: si en JudoShiai hay alguien dado de alta a mano, el volcado pregunta quién es antes de guardar: un competidor de la liga, alguien nuevo al que dar de alta, o no guardar su resultado. JudoComp sugiere a los que se llaman parecido, pero siempre eliges tú.
+- **Hacer una categoría a mano**: si falla el PC de un tatami, el menú de cada categoría en «Competir» tiene «Hacer a mano». Sus resultados se meten en «Resultados a mano», con el teclado: puesto, número y Enter. JudoComp avisa al momento si alguien no es de la categoría o ya tiene puesto. El volcado no toca esas categorías, y se puede volver a hacerlas en JudoShiai.
+- **Hacer un turno o la jornada entera a mano**: en «Generar», «Hacer este turno a mano» (o «Esta jornada se hace a mano») lo prepara en papel, sin abrir JudoShiai, y lleva a «Resultados a mano». No hace falta pesar: si no se ha pesado a nadie, compiten todos los convocados con su último peso. Mientras no haya resultados, se puede volver a hacerlo en JudoShiai. «Competir» dice qué categorías faltan por meter.
+
+### Cambios
+
+- **Mucho más rápido con la jornada en marcha**: con un turno ya generado, cada pantalla y cada cambio de última hora tardaban varios segundos de más, porque la liga se leía de una forma muy lenta.
+- **La lista de clubes se abre al pulsar o al escribir**, y ya no al pasar por el campo con el tabulador.
+- **Componentes al día**, con el arreglo de un fallo de seguridad de .NET (CVE-2026-136568).
+
+### Arreglado
+
+- **Guardar mientras otra pantalla lee la liga**: con JudoComp abierto en varias pantallas o PCs, un cambio podía fallar al guardarse si otra estaba leyendo en ese instante. Ahora espera.
+- En la planificación ya se puede arrastrar una categoría a un tatami vacío: no había dónde soltarla.
+- **Los puestos de un pool ya no cambian solos.** Al cerrar y volver a abrir JudoShiai, contaba los puntos de otra manera, y dos empatados a victorias podían cambiarse el puesto. Vale para los turnos que se generen desde esta versión.
+
 ## [0.7.0] - 2026-11-11
 
 No hay 0.5 ni 0.6: esta versión reúne los tres bloques que se hicieron desde la 0.4.0.
@@ -143,6 +182,7 @@ Primera versión publicada.
 - **Si algo falla**, JudoComp lo explica con un aviso y lo apunta en su registro técnico, sin datos
   de los competidores.
 
+[0.11.0]: https://github.com/agb4455/judocomp-public/releases/tag/v0.11.0
 [0.7.0]: https://github.com/agb4455/judocomp-public/releases/tag/v0.7.0
 [0.4.0]: https://github.com/agb4455/judocomp-public/releases/tag/v0.4.0
 [0.3.0]: https://github.com/agb4455/judocomp-public/releases/tag/v0.3.0
