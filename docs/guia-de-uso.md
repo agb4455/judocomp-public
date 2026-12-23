@@ -3,7 +3,7 @@
 Para quien lleva una liga de judo en su club. Lo que cambia en cada versión, en
 [Novedades](../CHANGELOG.md).
 
-> JudoComp está en construcción. Lo que llega en la próxima versión se marca como
+> Lo que llega en la próxima versión se marca como
 > *(próxima versión)*, y lo que aún no está, como *(próximamente)*.
 
 ## Instalar

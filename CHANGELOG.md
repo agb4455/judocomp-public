@@ -4,9 +4,16 @@ Lo que cambia en cada versión, contado para quien usa el programa. Cada versió
 [Releases](https://github.com/agb4455/judocomp-public/releases); cómo usarla, en la
 [guía de uso](docs/guia-de-uso.md).
 
-Las versiones siguen `mayor.menor.corrección`. Mientras JudoComp está en construcción, cada número
-menor cierra un bloque de funcionalidad; la 1.0 será la primera con una liga completa de principio
-a fin.
+Las versiones siguen `mayor.menor.corrección`. Hasta la 1.0, cada número menor cerraba un bloque de
+funcionalidad.
+
+## [1.0.0] - 2026-12-23
+
+La primera versión con la liga completa, de principio a fin: crear la liga, inscribir, preparar la jornada, competir con JudoShiai, volcar los resultados, llevar la clasificación, cerrar la jornada y publicarla.
+
+El programa es el mismo que el de la 0.11.0; lo que trae de nuevo está en su apartado de [Novedades](https://github.com/agb4455/judocomp-public/blob/main/CHANGELOG.md).
+
+Antes de la primera jornada de verdad, haz un ensayo con los mismos PCs y tatamis, y ten preparada otra forma de llevarla por si algo falla.
 
 ## [0.11.0] - 2026-12-23
 
@@ -182,6 +189,7 @@ Primera versión publicada.
 - **Si algo falla**, JudoComp lo explica con un aviso y lo apunta en su registro técnico, sin datos
   de los competidores.
 
+[1.0.0]: https://github.com/agb4455/judocomp-public/releases/tag/v1.0.0
 [0.11.0]: https://github.com/agb4455/judocomp-public/releases/tag/v0.11.0
 [0.7.0]: https://github.com/agb4455/judocomp-public/releases/tag/v0.7.0
 [0.4.0]: https://github.com/agb4455/judocomp-public/releases/tag/v0.4.0
