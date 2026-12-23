@@ -4,9 +4,9 @@ Programa para llevar una liga de judo de varias jornadas, pensado para el person
 gente que sabe de judo, no de informática. Funciona en el PC de la competición, sin internet, desde
 un icono en el escritorio.
 
-Mientras está en construcción, JudoComp se apoya en [JudoShiai](https://www.judoshiai.org/) para
-los sorteos, las tablas y los combates, y se encarga de todo lo demás: inscripciones, categorías,
-jornadas, clasificación y publicación. «JudoComp» es un nombre provisional.
+JudoComp se apoya en [JudoShiai](https://www.judoshiai.org/) para los sorteos, las tablas y los
+combates, y se encarga de todo lo demás: inscripciones, categorías, jornadas, clasificación y
+publicación. «JudoComp» es un nombre provisional.
 
 ## Descargar
 
